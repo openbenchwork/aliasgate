@@ -1,0 +1,78 @@
+{
+  "all_verdicts_repeat": true,
+  "backend_implementation_count": 3,
+  "backend_implementations": [
+    "node",
+    "php",
+    "wsgi"
+  ],
+  "baseline_ok_cases": 60,
+  "case_count": 60,
+  "cleanup_verified": true,
+  "common_case_count": 60,
+  "deterministic_cases": 60,
+  "nondeterministic_case_ids": [],
+  "nondeterministic_cases": 0,
+  "nondeterministic_fraction": 0.0,
+  "pinned_versions": {
+    "caddy-2.11.3": {
+      "path": ".runtime/bin/caddy-2.11.3/caddy",
+      "sha256": "f16be85d67d7a8369c7255a8514204112bb63a58490bba7d458b38818a75fb94",
+      "version_output": "v2.11.3 h1:/vFbdjcs2DtzcWTIxHybf5R5TspYFFThlZffChyBFHg="
+    },
+    "caddy-2.11.4": {
+      "path": ".runtime/bin/caddy-2.11.4/caddy",
+      "sha256": "b7105518e3ed1c0761f232e44fc09345535533c9cb0abf0e12809416c7ac64d9",
+      "version_output": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0="
+    },
+    "caddy-2.11.9": {
+      "path": ".runtime/bin/caddy-2.11.9/caddy",
+      "sha256": "a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf",
+      "version_output": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE="
+    },
+    "node_backend_image": {
+      "ref": "node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f",
+      "version": "v24.24.0"
+    },
+    "php_backend_image": {
+      "ref": "php@sha256:19b402dd653a148ab6f93d2d7e001d17dab084563d6236c357539e105947e6be",
+      "version": "PHP 8.3.38 (cli) (built: Dec 19 2026 02:27:54) (NTS)"
+    },
+    "proxy_container_image": {
+      "apache": "Server version: Apache/2.4.72 (Unix)",
+      "haproxy": "HAProxy version 3.2.31-75b34d3 2026/12/23 - https://haproxy.org/",
+      "nginx": "nginx version: nginx/1.28.3",
+      "ref": "aliasgate-proxies:local"
+    },
+    "traefik-3.6.25": {
+      "path": ".runtime/bin/traefik-3.6.25/traefik",
+      "sha256": "b3fbb7853887c68b23e6c9c418026bed6ed9eab743e5bd3a76c358472bd55b38",
+      "version_output": "Version:      3.6.25"
+    },
+    "traefik-3.7.23": {
+      "path": ".runtime/bin/traefik-3.7.23/traefik",
+      "sha256": "ec8d89479550466e1653f95c442eb541407f0da8d13c7bb2069082991ece4dcd",
+      "version_output": "Version:      3.7.23"
+    },
+    "wsgi_backend_image": {
+      "ref": "aliasgate-python-backend:local",
+      "version": "gunicorn (version 23.0.0)"
+    }
+  },
+  "probe_ok_cases": 60,
+  "proxy_implementation_count": 5,
+  "proxy_implementations": [
+    "apache",
+    "caddy",
+    "haproxy",
+    "nginx",
+    "traefik"
+  ],
+  "run_files": [
+    "reports/matrix_run1.json",
+    "reports/matrix_run2.json"
+  ],
+  "stack_errors": [],
+  "verdict_sha256_run1": "2ea964baf9667312d9e9ff719b21c70f7cf7448c08c17e3d43fe1a50e7c6155e",
+  "verdict_sha256_run2": "2ea964baf9667312d9e9ff719b21c70f7cf7448c08c17e3d43fe1a50e7c6155e"
+}

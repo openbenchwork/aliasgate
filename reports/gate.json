@@ -1,0 +1,142 @@
+{
+  "all_success_passed": true,
+  "criteria": [
+    {
+      "description": "Real local proxy->backend harness with harmless canary values runs >=10 cases across >=3 proxy implementations and >=2 backends; every verdict repeats identically across 2 runs.",
+      "id": "S1",
+      "observed": {
+        "all_verdicts_repeat": true,
+        "backend_implementation_count": 3,
+        "backend_implementations": [
+          "node",
+          "php",
+          "wsgi"
+        ],
+        "baseline_ok_cases": 60,
+        "case_count": 60,
+        "cleanup_verified": true,
+        "common_case_count": 60,
+        "deterministic_cases": 60,
+        "nondeterministic_case_ids": [],
+        "nondeterministic_cases": 0,
+        "nondeterministic_fraction": 0.0,
+        "probe_ok_cases": 60,
+        "proxy_implementation_count": 5,
+        "proxy_implementations": [
+          "apache",
+          "caddy",
+          "haproxy",
+          "nginx",
+          "traefik"
+        ],
+        "runnable_proxy_implementation_count": 5,
+        "runnable_proxy_implementations": [
+          "apache",
+          "caddy",
+          "haproxy",
+          "nginx",
+          "traefik"
+        ]
+      },
+      "passed": true,
+      "threshold": ">=10 cases, >=3 proxies, >=2 backends, 0 nondeterministic verdicts"
+    },
+    {
+      "description": "Reproduces bad-vs-fixed behaviour for at least 2 of the 3 cited advisories (Caddy, GoDoxy, FrankenPHP) using pinned real versions.",
+      "id": "S2",
+      "observed": {
+        "advisories_reproduced": 2,
+        "details": [
+          {
+            "advisory": "Caddy",
+            "bad_observed_spoof": "spoof-advisory-caddy",
+            "bad_version": "2.11.3",
+            "fixed_observed_spoof": null,
+            "fixed_version": "2.11.4",
+            "id": "Caddy-CVE-2026-52845",
+            "reproduced": true
+          },
+          {
+            "advisory": "FrankenPHP",
+            "bad_observed_spoof": "spoof-advisory-frankenphp-dot",
+            "bad_version": "1.12.4",
+            "fixed_observed_spoof": null,
+            "fixed_version": "1.13.0",
+            "id": "FrankenPHP-GHSA-qcrp-8483-f2f2",
+            "reproduced": true
+          }
+        ],
+        "reproduced_advisories": [
+          "Caddy",
+          "FrankenPHP"
+        ]
+      },
+      "passed": true,
+      "threshold": ">=2 of {Caddy, GoDoxy, FrankenPHP}"
+    },
+    {
+      "description": "Finds >=1 additional concrete header-alias bypass/variant beyond the cited advisory examples, locally reproducible 2/2 runs, minimized/documented as candidate with bounded-search caveat.",
+      "id": "S3",
+      "observed": {
+        "additional_candidates": 1,
+        "candidate_ids": [
+          "caddy-2.11.9-mixed-separator-allowlist-hyphen-variant"
+        ],
+        "details": [
+          {
+            "id": "caddy-2.11.9-mixed-separator-allowlist-hyphen-variant",
+            "reproduced_2_of_2": true,
+            "runs": 2,
+            "status": "candidate; not maintainer-confirmed"
+          }
+        ]
+      },
+      "passed": true,
+      "threshold": ">=1 additional candidate reproduced in both of 2 runs, minimized + bounded-search documented"
+    }
+  ],
+  "gate_passed": true,
+  "kill_criteria": [
+    {
+      "description": "0 additional behaviours beyond cited advisories.",
+      "id": "K1",
+      "observed": {
+        "additional_candidates": 1
+      },
+      "triggered": false
+    },
+    {
+      "description": "More than 10% of cases nondeterministic.",
+      "id": "K2",
+      "observed": {
+        "case_count": 60,
+        "nondeterministic_cases": 0,
+        "nondeterministic_fraction": 0.0
+      },
+      "triggered": false
+    },
+    {
+      "description": "Fewer than 3 real proxy implementations runnable.",
+      "id": "K3",
+      "observed": {
+        "count": 5,
+        "runnable_proxy_implementations": [
+          "apache",
+          "caddy",
+          "haproxy",
+          "nginx",
+          "traefik"
+        ]
+      },
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false,
+  "source_reports": [
+    "reports/matrix_run1.json",
+    "reports/matrix_run2.json",
+    "reports/matrix_summary.json",
+    "reports/advisories.json",
+    "reports/candidate.json"
+  ]
+}

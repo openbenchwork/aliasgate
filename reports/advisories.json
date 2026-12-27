@@ -1,0 +1,91 @@
+{
+  "advisories": [
+    {
+      "advisory": "Caddy",
+      "bad": {
+        "baseline_ok": true,
+        "baseline_remote_groups": null,
+        "baseline_remote_user": "trusted-alice",
+        "binary": ".runtime/bin/caddy-2.11.3/caddy",
+        "observed_spoof": "spoof-advisory-caddy",
+        "probe_ok": true,
+        "probe_status": 200,
+        "sha256": "f16be85d67d7a8369c7255a8514204112bb63a58490bba7d458b38818a75fb94",
+        "source_url": "https://github.com/caddyserver/caddy/releases/download/v2.11.3/caddy_2.11.3_linux_amd64.tar.gz",
+        "spoof_canary": "spoof-advisory-caddy",
+        "spoof_header": "Remote_Groups",
+        "version": "2.11.3",
+        "version_output": "v2.11.3 h1:/vFbdjcs2DtzcWTIxHybf5R5TspYFFThlZffChyBFHg="
+      },
+      "fixed": {
+        "baseline_ok": true,
+        "baseline_remote_groups": null,
+        "baseline_remote_user": "trusted-alice",
+        "binary": ".runtime/bin/caddy-2.11.4/caddy",
+        "observed_spoof": null,
+        "probe_ok": true,
+        "probe_status": 200,
+        "sha256": "b7105518e3ed1c0761f232e44fc09345535533c9cb0abf0e12809416c7ac64d9",
+        "source_url": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_linux_amd64.tar.gz",
+        "spoof_canary": "spoof-advisory-caddy",
+        "spoof_header": "Remote_Groups",
+        "version": "2.11.4",
+        "version_output": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0="
+      },
+      "id": "Caddy-CVE-2026-52845",
+      "reproduced": true,
+      "spoof_canary": "spoof-advisory-caddy",
+      "title": "FastCGI header normalization bypass in forward_auth copy_headers",
+      "url": "https://github.com/caddyserver/caddy/security/advisories/GHSA-f59h-q822-g45g"
+    },
+    {
+      "advisory": "FrankenPHP",
+      "bad": {
+        "baseline_ok": true,
+        "baseline_x_authenticated_user": null,
+        "binary": ".runtime/bin/frankenphp-1.12.4",
+        "observed_spoof": "spoof-advisory-frankenphp-dot",
+        "observed_underscore": null,
+        "probe_ok": true,
+        "probe_status": 200,
+        "sha256": "b39c7511483c99faf0d857cc0789b39cc23023038260b31d4b40dd4ae18795dc",
+        "source_url": "https://github.com/php/frankenphp/releases/download/v1.12.4/frankenphp-linux-x86_64",
+        "spoof_canary": "spoof-advisory-frankenphp-dot",
+        "spoof_header": "X.Authenticated.User",
+        "underscore_canary": "spoof-advisory-frankenphp-under",
+        "underscore_header": "X_Authenticated_User",
+        "version": "1.12.4",
+        "version_output": "FrankenPHP v1.12.4 PHP 8.5.8 Caddy v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0="
+      },
+      "fixed": {
+        "baseline_ok": true,
+        "baseline_x_authenticated_user": null,
+        "binary": ".runtime/bin/frankenphp-1.13.0",
+        "observed_spoof": null,
+        "observed_underscore": null,
+        "probe_ok": true,
+        "probe_status": 200,
+        "sha256": "486673e20c014bfc4c9d27d5d3e78929f811c2834534f8117a56ab14de09e656",
+        "source_url": "https://github.com/php/frankenphp/releases/download/v1.13.0/frankenphp-linux-x86_64",
+        "spoof_canary": "spoof-advisory-frankenphp-dot",
+        "spoof_header": "X.Authenticated.User",
+        "underscore_canary": "spoof-advisory-frankenphp-under",
+        "underscore_header": "X_Authenticated_User",
+        "version": "1.13.0",
+        "version_output": "FrankenPHP v1.13.0 PHP 8.5.11 Caddy v2.11.7 h1:yj0Y4fYZGPkSvibBJ1sTWE33xC0fxztVyXEW5iIdUT4="
+      },
+      "id": "FrankenPHP-GHSA-qcrp-8483-f2f2",
+      "reproduced": true,
+      "spoof_canary": "spoof-advisory-frankenphp-dot",
+      "title": "Authentication bypass by spoofing via dot-form header name aliasing",
+      "url": "https://github.com/php/frankenphp/security/advisories/GHSA-qcrp-8483-f2f2"
+    }
+  ],
+  "advisories_reproduced": 2,
+  "cited_advisories": [
+    "Caddy",
+    "GoDoxy",
+    "FrankenPHP"
+  ],
+  "notes": "FrankenPHP bad case uses v1.12.4, inside the advisory's affected range <= 1.12.7, because the current v1.12.7 GitHub release binary reports Caddy v2.11.7 and did not reproduce the dot alias in Caddy server mode in a local check."
+}

@@ -1,0 +1,57 @@
+{
+  "additional_candidates": 1,
+  "candidates": [
+    {
+      "backend": {
+        "image": "php@sha256:19b402dd653a148ab6f93d2d7e001d17dab084563d6236c357539e105947e6be",
+        "implementation": "php-cgi 8.3 FastCGI"
+      },
+      "beyond_cited_examples": "Not the cited Caddy advisory's exact underscore alias (Caddy <2.11.4), not the GoDoxy underscore alias, not the FrankenPHP/Slim/Traefik dot or HTTP- forms. This is a post-fix Caddy 2.11.9 behaviour in the new experimental expected_underscore_headers allowlist: a mixed '_' + '.' allowlist entry fails to suppress its hyphenated variant, which PHP folds onto the same variable.",
+      "bounded_search": "Bounded local search only: Caddy v2.11.9 source (provisionHeaderAliasAllowlist, isHyphenatedVariant, serveHTTP), local PHP FastCGI probes, and the 10-config matrix in this repo. Not a full audit of Caddy, PHP, or all aliasing characters; candidate, not maintainer-confirmed, and prior art may exist outside the sources checked.",
+      "control_canary": "spoof-control-hyphen",
+      "expected_if_correct": "Caddy 2.11.9 keeps the exactly allowlisted mixed header X_Team.Role and drops its hyphenated variant X-Team-Role before PHP; HTTP_X_TEAM_ROLE must be absent.",
+      "id": "caddy-2.11.9-mixed-separator-allowlist-hyphen-variant",
+      "minimized_config": "{\n\tadmin off\n\tauto_https off\n\tservers {\n\t\texpected_underscore_headers X_Team.Role\n\t}\n}\n:<PROXY_PORT> {\n\tbind 127.0.0.1\n\troot * $PROJECT_ROOT/containers/apps/php\n\tforward_auth 127.0.0.1:<AUTH_PORT> {\n\t\turi /auth\n\t\tcopy_headers Remote-User X_Team.Role\n\t}\n\tphp_fastcgi 127.0.0.1:<FCGI_PORT>\n}\n",
+      "minimized_control_config": "{\n\tadmin off\n\tauto_https off\n\tservers {\n\t\texpected_underscore_headers X_Team_Role\n\t}\n}\n:<PROXY_PORT> {\n\tbind 127.0.0.1\n\troot * $PROJECT_ROOT/containers/apps/php\n\tforward_auth 127.0.0.1:<AUTH_PORT> {\n\t\turi /auth\n\t\tcopy_headers Remote-User X_Team_Role\n\t}\n\tphp_fastcgi 127.0.0.1:<FCGI_PORT>\n}\n",
+      "minimized_request": "GET /index.php with header `X-Team-Role: spoof-candidate-mixed` through Caddy's forward_auth copy_headers X_Team.Role + php_fastcgi",
+      "observed_summary": "Caddy 2.11.9 kept X_Team.Role but failed to drop X-Team-Role because the hyphenated variant was computed by replacing only '_' and leaving '.', so PHP FastCGI received HTTP_X_TEAM_ROLE=spoof-candidate-mixed. A pure underscore allowlist (X_Team_Role) control correctly dropped X-Team-Role.",
+      "proxy": {
+        "binary": ".runtime/bin/caddy-2.11.9/caddy",
+        "implementation": "caddy",
+        "sha256": "a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf",
+        "source_url": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz",
+        "version": "2.11.9"
+      },
+      "reproduced_2_of_2": true,
+      "runs": [
+        {
+          "baseline_ok": true,
+          "bypass_observed": "spoof-candidate-mixed",
+          "control_baseline_ok": true,
+          "control_blocked": true,
+          "control_hyphen_probe_status": 200,
+          "control_observed": null,
+          "exact_mixed_observed": null,
+          "hyphen_probe_status": 200,
+          "run": 1,
+          "underscore_alias_observed": null
+        },
+        {
+          "baseline_ok": true,
+          "bypass_observed": "spoof-candidate-mixed",
+          "control_baseline_ok": true,
+          "control_blocked": true,
+          "control_hyphen_probe_status": 200,
+          "control_observed": null,
+          "exact_mixed_observed": null,
+          "hyphen_probe_status": 200,
+          "run": 2,
+          "underscore_alias_observed": null
+        }
+      ],
+      "spoof_canary": "spoof-candidate-mixed",
+      "status": "candidate; not maintainer-confirmed"
+    }
+  ],
+  "spoof_canary": "spoof-candidate-mixed"
+}
