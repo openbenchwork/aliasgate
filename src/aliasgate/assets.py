@@ -120,6 +120,7 @@ def ensure_asset(key: str) -> Path:
 
     if asset.archive_sha256 is None:
         _download(asset.url, target)
+        target.chmod(0o755)
         actual = sha256_file(target)
         if actual != asset.binary_sha256:
             target.unlink(missing_ok=True)
