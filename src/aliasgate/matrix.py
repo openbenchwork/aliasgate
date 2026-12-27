@@ -77,6 +77,12 @@ def tool_version(cmd: list[str], timeout: float = 60) -> str:
 
 
 def collect_pinned_versions() -> dict[str, Any]:
+    # Build/pull every image before querying versions so CI (fresh runner) and
+    # local runs collect the same evidence.
+    docker.ensure_proxy_image()
+    docker.ensure_python_backend_image()
+    docker.ensure_image(PHP_IMAGE)
+    docker.ensure_image(NODE_IMAGE)
     result: dict[str, Any] = {}
     for key in ("caddy-2.11.3", "caddy-2.11.4", "caddy-2.11.9", "traefik-3.6.25", "traefik-3.7.23"):
         binary = ensure_asset(key)
